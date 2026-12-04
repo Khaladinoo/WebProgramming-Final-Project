@@ -4,3 +4,5 @@ const path = require('path');
 const dbPath = path.join(__dirname, 'subbudget.db');
 
 const db = new Database(dbPath);
+
+db.pragma('foreign_keys = ON')

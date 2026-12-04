@@ -10,4 +10,7 @@ function authenticateToken(req, res, next){
             error: 'Access denied. Authentication token is missing.'
         });
     }
+    jwt.verify(token, process.env.JWT_SECRET, (err, decodedPayload) =>{
+
+    });
 }

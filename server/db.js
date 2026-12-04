@@ -66,3 +66,5 @@ db.exec(`
 `);
 
 console.log('✅ SQLite database & 5 tables initialized successfully.');
+
+module.exports =db;

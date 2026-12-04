@@ -17,5 +17,7 @@ function authenticateToken(req, res, next){
             });
         }
         req.userId = decodedPayload.userId;
+
+        next();
     });
 }

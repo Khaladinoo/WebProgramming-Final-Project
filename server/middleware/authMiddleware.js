@@ -16,6 +16,6 @@ function authenticateToken(req, res, next){
                 error: 'Invalid or expired authentication token.'
             });
         }
-        
+        req.userId = decodedPayload.userId;
     });
 }

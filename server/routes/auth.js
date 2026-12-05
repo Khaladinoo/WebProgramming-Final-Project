@@ -88,5 +88,8 @@ router.post('/login', async (req, res) => {
     }
 
     const normalizedEmail = email.trim().toLowerCase();
+    
+    const user = db.prepare('SELECT id, username, email, password_hash FROM Users WHERE email = ?').get(normalizedEmail);
+    
     }
 });

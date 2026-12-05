@@ -37,6 +37,7 @@ router.post('/register', async (req, res) => {
                 error: 'An account with this email already exists.'
             });
         }
-        
+        const saltRounds = 10;
+        const passwordHash = await bcrypt.hash(password, saltRounds);
     }
 });

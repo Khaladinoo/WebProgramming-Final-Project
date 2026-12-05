@@ -45,5 +45,19 @@ router.post('/', authenticateToken, (req, res) => {
         error: 'You already have a category with this name.'
       });
     }
+
+    const result = db
+      .prepare('INSERT INTO Categories (user_id, name) VALUES (?, ?)')
+      .run(req.userId, trimmedName);
+
+    return res.status(201).json({
+      id: Number(result.lastInsertRowid),
+      name: trimmedName
+    });
+  } catch (err) {
+    console.error('Error creating category:', err);
+    return res.status(500).json({ error: 'Failed to create custom category.' });
     }
 });
+
+module.exports = router;

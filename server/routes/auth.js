@@ -5,3 +5,13 @@ const db = require('../db');
 require('dotenv').config();
 
 const router = express.Router();
+
+const DEFAULT_CATEGORIES = [
+    'Food',
+    'Transport',
+    'Study',
+    'Bills',
+    'Entertainment',
+    'Other'
+];
+

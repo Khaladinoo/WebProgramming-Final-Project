@@ -103,5 +103,25 @@ router.post('/login', async (req, res) => {
             error: 'Invalid email or password.'
         });
     }
+    const token = jwt.sign(
+        {userId: user.id, email: user.email },
+        process.env.JWT_SECRET,
+        { expiresIn: '7d'}
+    );
+
+    return res.status(200).json({
+        message: 'Login successful.',
+        token,
+        user: {
+            id: user.id,
+            username: user.username,
+            email: user.email
+        }
+    });
+    }catch(err){
+        console.error('Login error:', err);
+        return res.status(500).json({ error: 'Internal server error during login.'});
     }
 });
+
+module.exports = router;

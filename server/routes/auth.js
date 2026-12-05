@@ -57,5 +57,23 @@ router.post('/register', async (req, res) => {
         return newUserId;
         });
         const newUserId = createUserAndSeedCategories(username, normalizedEmail, passwordHash);
+
+        const token = jwt.sign(
+            {userId: Number(newUserId), email:normalizedEmail },
+            process.env.JWT_SECRET,
+            { expiresIn: '7d'}
+        );
+        return res.status(201).json({
+            message: 'User registered successfully and default categories seeded.',
+            token,
+            user: {
+                id:Number(newUserId),
+                username: username.trim(),
+                email: normalizedEmail 
+            }
+        });
+    }catch (err){
+        console.error('Registration error:', err);
+        return res.status(500).json({ error: 'Internal server error during registration.'});
     }
 });

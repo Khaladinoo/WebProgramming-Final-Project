@@ -35,5 +35,15 @@ router.post('/', authenticateToken, (req, res) => {
     }
 
     const trimmedName = name.trim();
+
+    const existingCategory = db
+      .prepare('SELECT id FROM Categories WHERE user_id = ? AND LOWER(name) = LOWER(?)')
+      .get(req.userId, trimmedName);
+
+    if (existingCategory) {
+      return res.status(409).json({
+        error: 'You already have a category with this name.'
+      });
+    }
     }
 });

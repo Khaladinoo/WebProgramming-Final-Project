@@ -39,5 +39,23 @@ router.post('/register', async (req, res) => {
         }
         const saltRounds = 10;
         const passwordHash = await bcrypt.hash(password, saltRounds);
+
+        const createUserAndSeedCategories = db.transaction((uname, uemail, pHash) => {
+            const insertUserStmt = db.prepare(
+                'INSERT INTO Users (username, email, password_hash) VALUES (?, ?, ?)'
+            );
+            const userResult = insertUserStmt.run(uname.trim(), uemail, pHash);
+        const newUserId = userResult.lastInsertRowid;
+
+        const insertCategoryStmt = db.prepare(
+        'INSERT INTO Categories (user_id, name) VALUES (?, ?)'
+         );
+        for (const categoryName of DEFAULT_CATEGORIES) {
+        insertCategoryStmt.run(newUserId, categoryName);
+        }
+
+        return newUserId;
+        });
+        const newUserId = createUserAndSeedCategories(username, normalizedEmail, passwordHash);
     }
 });

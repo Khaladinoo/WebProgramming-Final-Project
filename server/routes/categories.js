@@ -27,5 +27,13 @@ router.get('/', authenticateToken, (req, res) => {
 router.post('/', authenticateToken, (req, res) => {
     try{
         const {name} = req.body;
+
+        if (!name || !name.trim()) {
+      return res.status(400).json({
+        error: 'Category name is required.'
+      });
+    }
+
+    const trimmedName = name.trim();
     }
 });

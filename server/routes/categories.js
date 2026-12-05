@@ -20,3 +20,12 @@ router.get('/', authenticateToken, (req, res) => {
     return res.status(500).json({ error: 'Failed to retrieve categories.' });
   }
 });
+/**
+ * Protected route: Requires valid JWT token.
+ * Allows the user to add a new custom spending/subscription category (e.g., "Gym").
+ */
+router.post('/', authenticateToken, (req, res) => {
+    try{
+        const {name} = req.body;
+    }
+});

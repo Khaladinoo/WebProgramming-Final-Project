@@ -29,5 +29,6 @@ router.post('/register', async (req, res) => {
                 error: 'Password must be at least 6 characters long.'
             });
         }
+        const normalizedEmail = email.trim().toLowerCase();
     }
 });

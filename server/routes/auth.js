@@ -90,6 +90,18 @@ router.post('/login', async (req, res) => {
     const normalizedEmail = email.trim().toLowerCase();
     
     const user = db.prepare('SELECT id, username, email, password_hash FROM Users WHERE email = ?').get(normalizedEmail);
-    
+
+    if (!user) {
+      return res.status(401).json({
+        error: 'Invalid email or password.'
+      });
+    }
+
+    const isPasswordValid = await bcrypt.compare(password, user.password_hash);
+    if(!isPasswordValid){
+        return res.status(401).json({
+            error: 'Invalid email or password.'
+        });
+    }
     }
 });

@@ -30,5 +30,13 @@ router.post('/register', async (req, res) => {
             });
         }
         const normalizedEmail = email.trim().toLowerCase();
+
+        const existingUser = db.prepare('SELECT id FROM Users WHERE email = ?').get(normalizedEmail);
+        if(existingUser) {
+            return res.status(409).json({
+                error: 'An account with this email already exists.'
+            });
+        }
+        
     }
 });

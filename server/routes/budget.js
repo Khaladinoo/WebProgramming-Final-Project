@@ -25,6 +25,8 @@ router.get('/', authenticateToken, (req, res) => {
             });
         }
 
-        
+        const budgetRecord = db
+      .prepare('SELECT id, month_year, monthly_limit FROM Budgets WHERE user_id = ? AND month_year = ?')
+      .get(req.userId, monthYear);
     }
 }); 

@@ -75,7 +75,33 @@ router.put('/', authenticateToken, (req, res) => {
     const monthYear = req.query.month || getCurrentMonthYear();
     const { monthly_limit } = req.body;
     
-    
+    if (!/^\d{4}-\d{2}$/.test(monthYear)) {
+      return res.status(400).json({
+        error: 'Invalid month format. Expected YYYY-MM (e.g., 2026-12).'
+      });
+    }
+    const numericLimit = Number(monthly_limit);
+    if (monthly_limit === undefined || isNaN(numericLimit) || numericLimit < 0) {
+      return res.status(400).json({
+        error: 'A valid non-negative monthly_limit is required.'
+      });
+    }
+    db.prepare(`
+      INSERT INTO Budgets (user_id, month_year, monthly_limit)
+      VALUES (?, ?, ?)
+      ON CONFLICT(user_id, month_year)
+      DO UPDATE SET monthly_limit = excluded.monthly_limit
+    `).run(req.userId, monthYear, numericLimit);
 
-    } 
+    return res.status(200).json({
+      message: `Monthly budget for ${monthYear} saved successfully.`,
+      month_year: monthYear,
+      monthly_limit: Number(numericLimit.toFixed(2))
+    });
+  } catch (err) {
+    console.error('Error updating monthly budget:', err);
+    return res.status(500).json({ error: 'Failed to update monthly budget.' });
+  }
 });
+
+module.exports = router;

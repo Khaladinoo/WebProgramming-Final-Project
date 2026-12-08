@@ -12,4 +12,6 @@ const router = express.Router();
  */
 function enrichSubscription(sub) {
 
+    const rawMonthly = sub.billing_cycle === 'yearly' ? sub.amount / 12 : sub.amount;
+    const monthlyEquivalent = Number(rawMonthly.toFixed(2));
 }

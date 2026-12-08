@@ -17,4 +17,8 @@ function enrichSubscription(sub) {
 
     const today = new Date();
   today.setHours(0, 0, 0, 0);
+
+  const [year, month, day] = sub.next_renewal_date.split('-').map(Number);
+  const renewalDate = new Date(year, month - 1, day);
+  renewalDate.setHours(0, 0, 0, 0);
 }

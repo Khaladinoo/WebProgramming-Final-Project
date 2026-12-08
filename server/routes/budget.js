@@ -64,3 +64,18 @@ router.get('/', authenticateToken, (req, res) => {
     return res.status(500).json({ error: 'Failed to retrieve monthly budget.' });
   }
 }); 
+
+/**
+ * Protected route: Requires valid JWT token.
+ * Uses SQLite UPSERT (ON CONFLICT DO UPDATE) to create a new monthly budget
+ * or update the existing monthly_limit for the selected YYYY-MM period.
+ */
+router.put('/', authenticateToken, (req, res) => {
+  try {
+    const monthYear = req.query.month || getCurrentMonthYear();
+    const { monthly_limit } = req.body;
+    
+    
+
+    } 
+});

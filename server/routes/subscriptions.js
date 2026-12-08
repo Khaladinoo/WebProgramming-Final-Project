@@ -115,3 +115,28 @@ router.post('/', authenticateToken, (req, res) => {
     if (!category) {
       return res.status(404).json({ error: 'Selected category was not found for your account.' });
     }
+
+    const result = db
+      .prepare(`
+        INSERT INTO Subscriptions (user_id, category_id, name, amount, billing_cycle, next_renewal_date, status)
+        VALUES (?, ?, ?, ?, ?, ?, ?)
+      `)
+      .run(req.userId, category.id, name.trim(), numericAmount, billing_cycle, next_renewal_date, status);
+
+    const createdSub = enrichSubscription({
+      id: Number(result.lastInsertRowid),
+      category_id: category.id,
+      category_name: category.name,
+      name: name.trim(),
+      amount: numericAmount,
+      billing_cycle,
+      next_renewal_date,
+      status
+    });
+
+    return res.status(201).json(createdSub);
+  } catch (err) {
+    console.error('Error creating subscription:', err);
+    return res.status(500).json({ error: 'Failed to create subscription.' });
+  }
+});

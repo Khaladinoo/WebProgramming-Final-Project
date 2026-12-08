@@ -3,3 +3,13 @@ const db = require('../db');
 const authenticateToken = require('../middleware/authMiddleware');
 
 const router = express.Router();
+
+/**
+ * Enhances a raw database subscription row with:
+ * 1. monthly_equivalent: Normalizes yearly plans (amount / 12) for monthly budget math.
+ * 2. days_until_renewal: Exact integer day difference from today (local midnight).
+ * 3. due_within_7_days: Boolean flag (true if active and renewing in 0 to 7 days).
+ */
+function enrichSubscription(sub) {
+
+}

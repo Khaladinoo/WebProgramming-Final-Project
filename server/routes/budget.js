@@ -38,5 +38,29 @@ router.get('/', authenticateToken, (req, res) => {
       const monthlyEquivalent = sub.billing_cycle === 'yearly' ? sub.amount / 12 : sub.amount;
       return sum + monthlyEquivalent;
     }, 0);
-    }
+
+    const expenseResult = db
+      .prepare(
+        "SELECT COALESCE(SUM(amount), 0) AS total FROM Expenses WHERE user_id = ? AND strftime('%Y-%m', expense_date) = ?"
+      )
+      .get(req.userId, monthYear);
+
+    const expensesTotal = expenseResult.total;
+    const monthlyLimit = budgetRecord ? budgetRecord.monthly_limit : 0;
+    const totalSpent = subscriptionsTotal + expensesTotal;
+    const remainingBalance = budgetRecord ? monthlyLimit - totalSpent : 0;
+
+    return res.status(200).json({
+      month_year: monthYear,
+      has_budget_set: Boolean(budgetRecord),
+      monthly_limit: Number(monthlyLimit.toFixed(2)),
+      subscriptions_total: Number(subscriptionsTotal.toFixed(2)),
+      expenses_total: Number(expensesTotal.toFixed(2)),
+      total_spent: Number(totalSpent.toFixed(2)),
+      remaining_balance: Number(remainingBalance.toFixed(2))
+    });
+  } catch (err) {
+    console.error('Error fetching monthly budget:', err);
+    return res.status(500).json({ error: 'Failed to retrieve monthly budget.' });
+  }
 }); 

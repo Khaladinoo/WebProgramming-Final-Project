@@ -35,4 +35,36 @@ function enrichSubscription(sub) {
     due_within_7_days: dueWithin7Days
   };
 }
-}
+
+/**
+ * Protected route: Requires valid JWT token.
+ * Joins Subscriptions with Categories so the frontend receives both category_id
+ * and category_name in a single request, sorted by earliest renewal date.
+ */
+router.get('/', authenticateToken, (req, res) => {
+  try {
+    const rows = db
+      .prepare(`
+        SELECT 
+          s.id,
+          s.category_id,
+          c.name AS category_name,
+          s.name,
+          s.amount,
+          s.billing_cycle,
+          s.next_renewal_date,
+          s.status
+        FROM Subscriptions s
+        JOIN Categories c ON s.category_id = c.id
+        WHERE s.user_id = ?
+        ORDER BY s.next_renewal_date ASC
+      `)
+      .all(req.userId);
+
+    const enrichedSubscriptions = rows.map(enrichSubscription);
+    return res.status(200).json(enrichedSubscriptions);
+  } catch (err) {
+    console.error('Error fetching subscriptions:', err);
+    return res.status(500).json({ error: 'Failed to retrieve subscriptions.' });
+  }
+});

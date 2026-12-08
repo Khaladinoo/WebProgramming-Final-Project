@@ -68,3 +68,19 @@ router.get('/', authenticateToken, (req, res) => {
     return res.status(500).json({ error: 'Failed to retrieve subscriptions.' });
   }
 });
+
+/**
+ * Protected route: Requires valid JWT token.
+ * Validates inputs, verifies that category_id belongs to req.userId,
+ * and inserts the new subscription record.
+ */
+router.post('/', authenticateToken, (req, res) => {
+  try {
+    const {
+      category_id,
+      name,
+      amount,
+      billing_cycle,
+      next_renewal_date,
+      status = 'active'
+    } = req.body;

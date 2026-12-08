@@ -28,5 +28,15 @@ router.get('/', authenticateToken, (req, res) => {
         const budgetRecord = db
       .prepare('SELECT id, month_year, monthly_limit FROM Budgets WHERE user_id = ? AND month_year = ?')
       .get(req.userId, monthYear);
+
+      // Yearly subscriptions are normalized to monthly cost (amount / 12)
+    const activeSubs = db
+      .prepare("SELECT amount, billing_cycle FROM Subscriptions WHERE user_id = ? AND status = 'active'")
+      .all(req.userId);
+
+    const subscriptionsTotal = activeSubs.reduce((sum, sub) => {
+      const monthlyEquivalent = sub.billing_cycle === 'yearly' ? sub.amount / 12 : sub.amount;
+      return sum + monthlyEquivalent;
+    }, 0);
     }
 }); 

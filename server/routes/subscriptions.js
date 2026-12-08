@@ -84,3 +84,26 @@ router.post('/', authenticateToken, (req, res) => {
       next_renewal_date,
       status = 'active'
     } = req.body;
+
+    if (!category_id || !name || !name.trim() || amount === undefined || !billing_cycle || !next_renewal_date) {
+      return res.status(400).json({
+        error: 'category_id, name, amount, billing_cycle, and next_renewal_date are required.'
+      });
+    }
+
+    const numericAmount = Number(amount);
+    if (isNaN(numericAmount) || numericAmount <= 0) {
+      return res.status(400).json({ error: 'Amount must be a positive number.' });
+    }
+
+    if (!['monthly', 'yearly'].includes(billing_cycle)) {
+      return res.status(400).json({ error: 'billing_cycle must be either "monthly" or "yearly".' });
+    }
+
+    if (!['active', 'paused'].includes(status)) {
+      return res.status(400).json({ error: 'status must be either "active" or "paused".' });
+    }
+
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(next_renewal_date)) {
+      return res.status(400).json({ error: 'next_renewal_date must be in YYYY-MM-DD format.' });
+    }

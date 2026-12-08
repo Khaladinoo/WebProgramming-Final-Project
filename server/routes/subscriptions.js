@@ -21,4 +21,7 @@ function enrichSubscription(sub) {
   const [year, month, day] = sub.next_renewal_date.split('-').map(Number);
   const renewalDate = new Date(year, month - 1, day);
   renewalDate.setHours(0, 0, 0, 0);
+
+  const diffMs = renewalDate - today;
+  const daysUntilRenewal = Math.round(diffMs / (1000 * 60 * 60 * 24));
 }

@@ -24,4 +24,15 @@ function enrichSubscription(sub) {
 
   const diffMs = renewalDate - today;
   const daysUntilRenewal = Math.round(diffMs / (1000 * 60 * 60 * 24));
+
+  const dueWithin7Days =
+    sub.status === 'active' && daysUntilRenewal >= 0 && daysUntilRenewal <= 7;
+
+  return {
+    ...sub,
+    monthly_equivalent: monthlyEquivalent,
+    days_until_renewal: daysUntilRenewal,
+    due_within_7_days: dueWithin7Days
+  };
+}
 }

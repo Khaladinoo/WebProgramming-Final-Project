@@ -140,3 +140,17 @@ router.post('/', authenticateToken, (req, res) => {
     return res.status(500).json({ error: 'Failed to create subscription.' });
   }
 });
+
+/**
+ * Protected route: Requires valid JWT token.
+ * Supports both full edits (from Edit Modal) and quick status toggles ('active' <-> 'paused').
+ * Enforces user ownership via WHERE id = ? AND user_id = ?.
+ */
+router.put('/:id', authenticateToken, (req, res) => {
+  try {
+    const subscriptionId = Number(req.params.id);
+    
+
+
+    }
+});

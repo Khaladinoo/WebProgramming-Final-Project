@@ -149,7 +149,13 @@ router.post('/', authenticateToken, (req, res) => {
 router.put('/:id', authenticateToken, (req, res) => {
   try {
     const subscriptionId = Number(req.params.id);
-    
+    const existing = db
+      .prepare('SELECT * FROM Subscriptions WHERE id = ? AND user_id = ?')
+      .get(subscriptionId, req.userId);
+
+    if (!existing) {
+      return res.status(404).json({ error: 'Subscription not found.' });
+    }
 
 
     }

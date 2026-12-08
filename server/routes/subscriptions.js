@@ -157,6 +157,13 @@ router.put('/:id', authenticateToken, (req, res) => {
       return res.status(404).json({ error: 'Subscription not found.' });
     }
 
+    const updatedCategoryId = req.body.category_id !== undefined ? Number(req.body.category_id) : existing.category_id;
+    const updatedName = req.body.name !== undefined ? req.body.name.trim() : existing.name;
+    const updatedAmount = req.body.amount !== undefined ? Number(req.body.amount) : existing.amount;
+    const updatedCycle = req.body.billing_cycle !== undefined ? req.body.billing_cycle : existing.billing_cycle;
+    const updatedDate = req.body.next_renewal_date !== undefined ? req.body.next_renewal_date : existing.next_renewal_date;
+    const updatedStatus = req.body.status !== undefined ? req.body.status : existing.status;
+
 
     }
 });

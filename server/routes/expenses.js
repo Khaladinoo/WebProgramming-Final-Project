@@ -117,6 +117,18 @@ router.post('/', authenticateToken, (req, res) => {
 router.put('/:id', authenticateToken, (req, res) => {
     try { 
         const expenseId = Number(req.params.id);
-        
+
+        const existing = db
+      .prepare('SELECT * FROM Expenses WHERE id = ? AND user_id = ?')
+      .get(expenseId, req.userId);
+
+    if (!existing) {
+      return res.status(404).json({ error: 'Expense not found.' });
+    }
+
+    const updatedCategoryId = req.body.category_id !== undefined ? Number(req.body.category_id) : existing.category_id;
+    const updatedTitle = req.body.title !== undefined ? req.body.title.trim() : existing.title;
+    const updatedAmount = req.body.amount !== undefined ? Number(req.body.amount) : existing.amount;
+    const updatedDate = req.body.expense_date !== undefined ? req.body.expense_date : existing.expense_date;
     }
 });

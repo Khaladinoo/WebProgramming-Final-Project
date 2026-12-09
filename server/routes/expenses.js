@@ -87,5 +87,24 @@ router.post('/', authenticateToken, (req, res) => {
     if (!category) {
       return res.status(404).json({ error: 'Selected category was not found for your account.' });
     }
-    }
+
+    const result = db
+      .prepare(`
+        INSERT INTO Expenses (user_id, category_id, title, amount, expense_date)
+        VALUES (?, ?, ?, ?, ?)
+      `)
+      .run(req.userId, category.id, title.trim(), numericAmount, expense_date);
+
+    return res.status(201).json({
+      id: Number(result.lastInsertRowid),
+      category_id: category.id,
+      category_name: category.name,
+      title: title.trim(),
+      amount: numericAmount,
+      expense_date
+    });
+  } catch (err) {
+    console.error('Error logging expense:', err);
+    return res.status(500).json({ error: 'Failed to log expense.' });
+  }
 });

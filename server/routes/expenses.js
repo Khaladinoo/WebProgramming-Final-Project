@@ -64,6 +64,20 @@ router.get('/', authenticateToken, (req, res) => {
 router.post('/', authenticateToken, (req, res) => {
     try {
         const {category_id, title, amount, expense_date} = req.body;
-        
+
+        if (!category_id || !title || !title.trim() || amount === undefined || !expense_date) {
+      return res.status(400).json({
+        error: 'category_id, title, amount, and expense_date are required.'
+      });
+    }
+
+    const numericAmount = Number(amount);
+    if (isNaN(numericAmount) || numericAmount <= 0) {
+      return res.status(400).json({ error: 'Amount must be a positive number.' });
+    }
+
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(expense_date)) {
+      return res.status(400).json({ error: 'expense_date must be in YYYY-MM-DD format.' });
+    }
     }
 });

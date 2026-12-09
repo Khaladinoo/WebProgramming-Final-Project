@@ -196,5 +196,38 @@ router.put('/:id', authenticateToken, (req, res) => {
       return res.status(404).json({ error: 'Selected category was not found for your account.' });
     }
 
+    db.prepare(`
+      UPDATE Subscriptions
+      SET category_id = ?, name = ?, amount = ?, billing_cycle = ?, next_renewal_date = ?, status = ?
+      WHERE id = ? AND user_id = ?
+    `).run(
+      category.id,
+      updatedName,
+      updatedAmount,
+      updatedCycle,
+      updatedDate,
+      updatedStatus,
+      subscriptionId,
+      req.userId
+    );
+
+    const updatedSub = enrichSubscription({
+      id: subscriptionId,
+      category_id: category.id,
+      category_name: category.name,
+      name: updatedName,
+      amount: updatedAmount,
+      billing_cycle: updatedCycle,
+      next_renewal_date: updatedDate,
+      status: updatedStatus
+    });
+
+    return res.status(200).json(updatedSub);
+  } catch (err) {
+    console.error('Error updating subscription:', err);
+    return res.status(500).json({ error: 'Failed to update subscription.' });
+  }
+});
+
     }
 });

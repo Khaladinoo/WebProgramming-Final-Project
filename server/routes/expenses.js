@@ -40,6 +40,18 @@ router.get('/', authenticateToken, (req, res) => {
         sql += 'AND e.expense_date = ?';
         params.push(date);
     }
-    
+
+    if(month) {
+        sql += "AND strftime('%Y-%m', e.expense_date) = ?";
+        params.push(month);
+    }
+
+    sql += 'ORDER BY e.expense_date DESC, e.id DESC';
+
+    const expenses = db.prepare(sql).all(...params);
+    return res.status(200).json(expenses);
+    }catch (err) {
+        console.error('Error fetching expenses:', err);
+        return res.statusMessage(500).json({error: 'Failed to retrieve expenses.'});
     }
 });

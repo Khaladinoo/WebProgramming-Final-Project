@@ -163,7 +163,30 @@ router.put('/:id', authenticateToken, (req, res) => {
     const updatedCycle = req.body.billing_cycle !== undefined ? req.body.billing_cycle : existing.billing_cycle;
     const updatedDate = req.body.next_renewal_date !== undefined ? req.body.next_renewal_date : existing.next_renewal_date;
     const updatedStatus = req.body.status !== undefined ? req.body.status : existing.status;
+    
+    if (!updatedName || isNaN(updatedAmount) || updatedAmount <= 0) {
+      return res.status(400).json({ error: 'Valid name and positive amount are required.' });
+    }
 
+    if (!['monthly', 'yearly'].includes(updatedCycle)) {
+      return res.status(400).json({ error: 'billing_cycle must be "monthly" or "yearly".' });
+    }
+
+    if (!['active', 'paused'].includes(updatedStatus)) {
+      return res.status(400).json({ error: 'status must be "active" or "paused".' });
+    }
+
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(updatedDate)) {
+      return res.status(400).json({ error: 'next_renewal_date must be in YYYY-MM-DD format.' });
+    }
+
+    const category = db
+      .prepare('SELECT id, name FROM Categories WHERE id = ? AND user_id = ?')
+      .get(updatedCategoryId, req.userId);
+
+    if (!category) {
+      return res.status(404).json({ error: 'Selected category was not found for your account.' });
+    }
 
     }
 });

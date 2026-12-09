@@ -229,5 +229,27 @@ router.put('/:id', authenticateToken, (req, res) => {
   }
 });
 
+/**
+ * Protected route: Requires valid JWT token.
+ * Deletes a subscription only if it belongs to req.userId.
+ */
+router.delete('/:id', authenticateToken, (req, res) => {
+  try {
+    const subscriptionId = Number(req.params.id);
+
+    const result = db
+      .prepare('DELETE FROM Subscriptions WHERE id = ? AND user_id = ?')
+      .run(subscriptionId, req.userId);
+
+    if (result.changes === 0) {
+      return res.status(404).json({ error: 'Subscription not found.' });
     }
+
+    return res.status(200).json({ message: 'Subscription deleted successfully.' });
+  } catch (err) {
+    console.error('Error deleting subscription:', err);
+    return res.status(500).json({ error: 'Failed to delete subscription.' });
+  }
 });
+
+module.exports = router;

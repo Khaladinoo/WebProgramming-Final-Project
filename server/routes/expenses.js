@@ -108,3 +108,15 @@ router.post('/', authenticateToken, (req, res) => {
     return res.status(500).json({ error: 'Failed to log expense.' });
   }
 });
+
+/**
+ * Protected route: Requires valid JWT token.
+ * Updates an existing expense record owned by req.userId.
+ */
+
+router.put('/:id', authenticateToken, (req, res) => {
+    try { 
+        const expenseId = Number(req.params.id);
+        
+    }
+});

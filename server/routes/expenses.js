@@ -130,5 +130,13 @@ router.put('/:id', authenticateToken, (req, res) => {
     const updatedTitle = req.body.title !== undefined ? req.body.title.trim() : existing.title;
     const updatedAmount = req.body.amount !== undefined ? Number(req.body.amount) : existing.amount;
     const updatedDate = req.body.expense_date !== undefined ? req.body.expense_date : existing.expense_date;
+
+    if (!updatedTitle || isNaN(updatedAmount) || updatedAmount <= 0) {
+      return res.status(400).json({ error: 'Valid title and positive amount are required.' });
+    }
+
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(updatedDate)) {
+      return res.status(400).json({ error: 'expense_date must be in YYYY-MM-DD format.' });
+    }
     }
 });

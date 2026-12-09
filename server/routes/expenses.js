@@ -146,5 +146,23 @@ router.put('/:id', authenticateToken, (req, res) => {
     if (!category) {
       return res.status(404).json({ error: 'Selected category was not found for your account.' });
     }
+
+    db.prepare(`
+      UPDATE Expenses
+      SET category_id = ?, title = ?, amount = ?, expense_date = ?
+      WHERE id = ? AND user_id = ?
+    `).run(category.id, updatedTitle, updatedAmount, updatedDate, expenseId, req.userId);
+
+    return res.status(200).json({
+      id: expenseId,
+      category_id: category.id,
+      category_name: category.name,
+      title: updatedTitle,
+      amount: updatedAmount,
+      expense_date: updatedDate
+    });
+  } catch (err) {
+    console.error('Error updating expense:', err);
+    return res.status(500).json({ error: 'Failed to update expense.' });
     }
 });

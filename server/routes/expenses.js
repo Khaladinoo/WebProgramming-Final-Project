@@ -16,6 +16,19 @@ const router = express.Router();
 router.get('/', authenticateToken, (req, res) => {
     try{
         const {category_id, date, month} = req.query;
-        
+
+        let sql =`
+        SELECT
+        e.id,
+        e.category_id,
+        c.name AS category_name,
+        e.title,
+        e.amount,
+        e.expense_date
+        FROM Expenses e
+        JOIN Category c ON e.category_id = c.id
+        WHERE e.user_id = ?
+        `;
+        const params = [req.userId];
     }
 });

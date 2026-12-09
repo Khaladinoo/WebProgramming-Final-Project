@@ -166,3 +166,28 @@ router.put('/:id', authenticateToken, (req, res) => {
     return res.status(500).json({ error: 'Failed to update expense.' });
     }
 });
+
+/**
+ * Protected route: Requires valid JWT token.
+ * Deletes an expense record strictly scoped to req.userId.
+ */
+router.delete('/:id', authenticateToken, (req, res) => {
+  try {
+    const expenseId = Number(req.params.id);
+
+    const result = db
+      .prepare('DELETE FROM Expenses WHERE id = ? AND user_id = ?')
+      .run(expenseId, req.userId);
+
+    if (result.changes === 0) {
+      return res.status(404).json({ error: 'Expense not found.' });
+    }
+
+    return res.status(200).json({ message: 'Expense deleted successfully.' });
+  } catch (err) {
+    console.error('Error deleting expense:', err);
+    return res.status(500).json({ error: 'Failed to delete expense.' });
+  }
+});
+
+module.exports = router;

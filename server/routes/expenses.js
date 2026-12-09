@@ -35,5 +35,11 @@ router.get('/', authenticateToken, (req, res) => {
       sql += ' AND e.category_id = ?';
       params.push(Number(category_id));
     }
+
+    if(date) {
+        sql += 'AND e.expense_date = ?';
+        params.push(date);
+    }
+    
     }
 });

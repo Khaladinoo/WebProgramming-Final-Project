@@ -55,3 +55,15 @@ router.get('/', authenticateToken, (req, res) => {
         return res.statusMessage(500).json({error: 'Failed to retrieve expenses.'});
     }
 });
+
+/**
+ * Protected route: Requires valid JWT token.
+ * Validates inputs, verifies category ownership, and records a new daily expense.
+ */
+
+router.post('/', authenticateToken, (req, res) => {
+    try {
+        const {category_id, title, amount, expense_date} = req.body;
+        
+    }
+});

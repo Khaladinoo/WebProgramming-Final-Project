@@ -30,5 +30,10 @@ router.get('/', authenticateToken, (req, res) => {
         WHERE e.user_id = ?
         `;
         const params = [req.userId];
+
+        if (category_id) {
+      sql += ' AND e.category_id = ?';
+      params.push(Number(category_id));
+    }
     }
 });

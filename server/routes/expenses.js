@@ -138,5 +138,13 @@ router.put('/:id', authenticateToken, (req, res) => {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(updatedDate)) {
       return res.status(400).json({ error: 'expense_date must be in YYYY-MM-DD format.' });
     }
+
+    const category = db
+      .prepare('SELECT id, name FROM Categories WHERE id = ? AND user_id = ?')
+      .get(updatedCategoryId, req.userId);
+
+    if (!category) {
+      return res.status(404).json({ error: 'Selected category was not found for your account.' });
+    }
     }
 });

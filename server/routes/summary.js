@@ -10,3 +10,18 @@ function getCurrentMonthYear() {
   const month = String(now.getMonth() + 1).padStart(2, '0');
   return `${year}-${month}`;
 }
+
+/**
+ * Protected route: Requires valid JWT token.
+ * Aggregates all financial metrics for the /dashboard view in a single response:
+ * 1. Monthly budget limit, active subscriptions total, monthly expenses total, and remaining balance.
+ * 2. Upcoming renewals due within the next 7 days (sorted earliest first).
+ * 3. Category-wise spending breakdown (combining active monthly subscriptions + month expenses) for Chart.js.
+ */
+router.get('/', authenticateToken, (req, res) => {
+  try {
+    const monthYear = req.query.month || getCurrentMonthYear();
+
+    
+  }
+});

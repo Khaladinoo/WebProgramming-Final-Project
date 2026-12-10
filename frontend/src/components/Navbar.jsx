@@ -24,4 +24,7 @@ const navigate = useNavigate();
           {user && <span className="small">{user.username}</span>}
           <button className="btn btn-outline-light btn-sm" onClick={handleLogout}>Logout</button>
         </div>
+         </div>
+    </nav>
+  );
 }

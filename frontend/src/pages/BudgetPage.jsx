@@ -7,3 +7,10 @@ function currentMonthStr() {
   const now = new Date();
   return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
 }
+
+export default function BudgetPage() {
+  const [month, setMonth] = useState(currentMonthStr());
+  const [limit, setLimit] = useState('');
+  const [summary, setSummary] = useState(null);
+  const [message, setMessage] = useState('');
+  const [error, setError] = useState('');

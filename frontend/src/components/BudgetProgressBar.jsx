@@ -10,8 +10,11 @@ export default function BudgetProgressBar({ limit, spent }) {
           <span className="fw-semibold">Monthly Budget Utilization</span>
           <span>{pct}% (${spent.toFixed(2)} / ${safeLimit.toFixed(2)})</span>
         </div>
-
-
+        <div className="progress" style={{ height: '20px' }}>
+          <div className={`progress-bar ${barClass}`} style={{ width: `${pct}%` }}>
+            {pct}%
+          </div>
+        </div>
           </div>
     </div>
   );

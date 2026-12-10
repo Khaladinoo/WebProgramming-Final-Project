@@ -23,7 +23,9 @@ export default function RegisterPage() {
     <div className="container py-5" style={{ maxWidth: '420px' }}>
       <div className="card shadow-sm">
         <div className="card-body p-4">
-            
+          <h3 className="mb-3 text-center">Create Account</h3>
+          {error && <div className="alert alert-danger">{error}</div>}
+          <form onSubmit={handleSubmit}></form>    
 
 
              </div>

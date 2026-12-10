@@ -28,6 +28,11 @@ router.get('/', authenticateToken, (req, res) => {
       });
     }
 
+    const budgetRecord = db
+      .prepare('SELECT monthly_limit FROM Budgets WHERE user_id = ? AND month_year = ?')
+      .get(req.userId, monthYear);
+
+    const monthlyLimit = budgetRecord ? budgetRecord.monthly_limit : 0;
     
   }
 });

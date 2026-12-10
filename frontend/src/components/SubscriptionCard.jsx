@@ -9,7 +9,7 @@ return (
               {sub.status}
             </span>
           </div>
-
+            <div className="small text-muted mb-2">Category: {sub.category_name}</div>
 
 </div>
       </div>

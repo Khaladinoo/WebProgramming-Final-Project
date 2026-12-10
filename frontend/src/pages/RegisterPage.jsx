@@ -19,3 +19,15 @@ export default function RegisterPage() {
       setError(err.response?.data?.message || 'Registration failed');
     }
   };
+   return (
+    <div className="container py-5" style={{ maxWidth: '420px' }}>
+      <div className="card shadow-sm">
+        <div className="card-body p-4">
+            
+
+
+             </div>
+      </div>
+    </div>
+  );
+}

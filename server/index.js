@@ -32,4 +32,35 @@ router.get('/', authenticateToken, (req, res) => {
       .get(req.userId, monthYear);
 
     const monthlyLimit = budgetRecord ? budgetRecord.monthly_limit : 0;
+
+    const activeSubscriptions = db
+      .prepare(`
+        SELECT 
+          s.id,
+          s.category_id,
+          c.name AS category_name,
+          s.name,
+          s.amount,
+          s.billing_cycle,
+          s.next_renewal_date,
+          s.status
+        FROM Subscriptions s
+        JOIN Categories c ON s.category_id = c.id
+        WHERE s.user_id = ? AND s.status = 'active'
+        ORDER BY s.next_renewal_date ASC
+      `)
+      .all(req.userId);
+
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    let subscriptionsTotal = 0;
+    const upcomingRenewals = [];
+    const categoryTotalsMap = {};
+    
+    for(const sub of activeSubscriptions){
+        
+    }
+
+    }
 });

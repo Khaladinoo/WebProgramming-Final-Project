@@ -14,5 +14,10 @@ const navigate = useNavigate();
     <nav className="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
       <div className="container">
         <Link className="navbar-brand fw-bold" to="/dashboard">SubBudget</Link>
-        <div className="navbar-nav me-auto"></div>
+        <div className="navbar-nav me-auto">
+            <NavLink className="nav-link" to="/dashboard">Dashboard</NavLink>
+          <NavLink className="nav-link" to="/subscriptions">Subscriptions</NavLink>
+          <NavLink className="nav-link" to="/expenses">Expenses</NavLink>
+          <NavLink className="nav-link" to="/budget">Budget</NavLink>
+        </div>
 }

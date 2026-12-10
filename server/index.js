@@ -26,4 +26,10 @@ router.get('/', authenticateToken, (req, res) => {
         error: 'Invalid month format. Expected YYYY-MM (e.g., 2026-12).'
       });
   }
+
+  const budgetRecord = db
+      .prepare('SELECT monthly_limit FROM Budgets WHERE user_id = ? AND month_year = ?')
+      .get(req.userId, monthYear);
+
+    const monthlyLimit = budgetRecord ? budgetRecord.monthly_limit : 0;
 });

@@ -66,6 +66,38 @@ router.get('/', authenticateToken, (req, res) => {
 
       categoryTotalsMap[sub.category_name] =
         (categoryTotalsMap[sub.category_name] || 0) + monthlyEquivalent;
+
+        const [year, month, day] = sub.next_renewal_date.split('-').map(Number);
+      const renewalDate = new Date(year, month - 1, day);
+      renewalDate.setHours(0, 0, 0, 0);
+
+      const daysUntilRenewal = Math.round((renewalDate - today) / (1000 * 60 * 60 * 24));
+      if (daysUntilRenewal >= 0 && daysUntilRenewal <= 7) {
+        upcomingRenewals.push({
+          ...sub,
+          monthly_equivalent: Number(monthlyEquivalent.toFixed(2)),
+          days_until_renewal: daysUntilRenewal
+        });
+      }
+    }
+
+    const monthlyExpensesByCategory = db
+      .prepare(`
+        SELECT 
+          c.name AS category_name,
+          COALESCE(SUM(e.amount), 0) AS category_total
+        FROM Expenses e
+        JOIN Categories c ON e.category_id = c.id
+        WHERE e.user_id = ? AND strftime('%Y-%m', e.expense_date) = ?
+        GROUP BY c.id, c.name
+      `)
+      .all(req.userId, monthYear);
+
+    let expensesTotal = 0;
+    for (const row of monthlyExpensesByCategory) {
+      expensesTotal += row.category_total;
+      categoryTotalsMap[row.category_name] =
+        (categoryTotalsMap[row.category_name] || 0) + row.category_total;
     }
   }
 });

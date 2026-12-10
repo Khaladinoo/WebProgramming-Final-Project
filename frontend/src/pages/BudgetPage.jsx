@@ -27,3 +27,9 @@ export default function BudgetPage() {
    useEffect(() => {
     loadBudgetAndSummary(month).catch(() => setError('Failed to load budget'));
   }, [month]);
+
+   const handleSave = async (e) => {
+    e.preventDefault();
+    setError('');
+    setMessage('');
+    try {

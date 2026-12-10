@@ -11,3 +11,11 @@ export default function RegisterPage() {
     e.preventDefault();
     setError('');
     try {
+      const { data } = await api.post('/auth/register', form);
+      localStorage.setItem('subbudget_token', data.token);
+      localStorage.setItem('subbudget_user', JSON.stringify(data.user));
+      navigate('/dashboard');
+    } catch (err) {
+      setError(err.response?.data?.message || 'Registration failed');
+    }
+  };

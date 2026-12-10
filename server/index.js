@@ -96,5 +96,31 @@ router.get('/', authenticateToken, (req, res) => {
       categoryTotalsMap[row.category_name] =
         (categoryTotalsMap[row.category_name] || 0) + row.category_total;
     }
+    const categoryBreakdown = Object.entries(categoryTotalsMap)
+      .map(([category_name, total]) => ({
+        category_name,
+        total: Number(total.toFixed(2))
+      }))
+      .sort((a, b) => b.total - a.total);
 
+    const totalSpent = subscriptionsTotal + expensesTotal;
+    const remainingBalance = budgetRecord ? monthlyLimit - totalSpent : 0;
+
+    return res.status(200).json({
+      month_year: monthYear,
+      has_budget_set: Boolean(budgetRecord),
+      monthly_limit: Number(monthlyLimit.toFixed(2)),
+      subscriptions_total: Number(subscriptionsTotal.toFixed(2)),
+      expenses_total: Number(expensesTotal.toFixed(2)),
+      total_spent: Number(totalSpent.toFixed(2)),
+      remaining_balance: Number(remainingBalance.toFixed(2)),
+      upcoming_renewals: upcomingRenewals,
+      category_breakdown: categoryBreakdown
+    });
+  } catch (err) {
+    console.error('Error generating dashboard summary:', err);
+    return res.status(500).json({ error: 'Failed to generate dashboard summary.' });
+  }
 });
+
+module.exports = router;

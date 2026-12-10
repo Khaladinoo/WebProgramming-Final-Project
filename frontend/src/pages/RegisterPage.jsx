@@ -46,8 +46,18 @@ export default function RegisterPage() {
                 onChange={(e) => setForm({ ...form, email: e.target.value })}
               />
             </div>
+            <div className="mb-3">
+              <label className="form-label">Password (min 6 chars)</label>
+              <input
+                type="password"
+                className="form-control"
+                minLength={6}
+                required
+                value={form.password}
+                onChange={(e) => setForm({ ...form, password: e.target.value })}
+              />
+            </div>
 
-            
              </div>
       </div>
     </div>

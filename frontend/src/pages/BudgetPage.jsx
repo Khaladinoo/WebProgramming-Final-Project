@@ -14,3 +14,12 @@ export default function BudgetPage() {
   const [summary, setSummary] = useState(null);
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
+
+    const loadBudgetAndSummary = async (targetMonth = month) => {
+    const [bRes, sRes] = await Promise.all([
+      api.get(`/budget?month=${targetMonth}`),
+      api.get(`/summary?month=${targetMonth}`)
+    ]);
+    setLimit(bRes.data.monthly_limit || '');
+    setSummary(sRes.data);
+  };

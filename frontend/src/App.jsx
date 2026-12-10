@@ -36,4 +36,12 @@ export default function App() {
               <ExpensesPage />
             </ProtectedRoute>
           }
-        
+          />
+        <Route
+          path="/budget"
+          element={
+            <ProtectedRoute>
+              <BudgetPage />
+            </ProtectedRoute>
+          }
+        /> 

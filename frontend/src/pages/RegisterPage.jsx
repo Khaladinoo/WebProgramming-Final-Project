@@ -36,7 +36,18 @@ export default function RegisterPage() {
                 onChange={(e) => setForm({ ...form, username: e.target.value })}
               />
             </div>
+            <div className="mb-3">
+              <label className="form-label">Email</label>
+              <input
+                type="email"
+                className="form-control"
+                required
+                value={form.email}
+                onChange={(e) => setForm({ ...form, email: e.target.value })}
+              />
+            </div>
 
+            
              </div>
       </div>
     </div>

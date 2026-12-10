@@ -8,7 +8,9 @@ export default function ConfirmModal({ show, title, message, onConfirm, onCancel
             <h5 className="modal-title">{title || 'Confirm Action'}</h5>
             <button type="button" className="btn-close" onClick={onCancel} />
             </div>    
-
+            <div className="modal-body">
+            <p className="mb-0">{message || 'Are you sure you want to proceed?'}</p>
+          </div>
 
 
              </div>

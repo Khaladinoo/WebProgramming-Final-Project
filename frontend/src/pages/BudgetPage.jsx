@@ -33,3 +33,10 @@ export default function BudgetPage() {
     setError('');
     setMessage('');
     try {
+     await api.put(`/budget?month=${month}`, { monthly_limit: Number(limit) });
+      setMessage('Monthly budget limit saved.');
+      await loadBudgetAndSummary(month);
+    } catch (err) {
+      setError(err.response?.data?.message || 'Failed to save budget');
+    }
+  };

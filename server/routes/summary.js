@@ -59,5 +59,11 @@ router.get('/', authenticateToken, (req, res) => {
     let subscriptionsTotal = 0;
     const upcomingRenewals = [];
     const categoryTotalsMap = {};
+
+    for(const sub of activeSubscriptions) {
+        const monthlyEquivalent = sub.billing_cycle === 'yearly' ? sub.amount / 12 : sub.amount;
+      subscriptionsTotal += monthlyEquivalent;
+
+    }
   }
 });

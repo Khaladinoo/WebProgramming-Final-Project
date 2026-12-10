@@ -26,7 +26,16 @@ export default function RegisterPage() {
           <h3 className="mb-3 text-center">Create Account</h3>
           {error && <div className="alert alert-danger">{error}</div>}
           <form onSubmit={handleSubmit}></form>    
-
+            <div className="mb-3">
+              <label className="form-label">Username</label>
+              <input
+                type="text"
+                className="form-control"
+                required
+                value={form.username}
+                onChange={(e) => setForm({ ...form, username: e.target.value })}
+              />
+            </div>
 
              </div>
       </div>

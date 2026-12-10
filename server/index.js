@@ -64,9 +64,20 @@ router.get('/', authenticateToken, (req, res) => {
 
       categoryTotalsMap[sub.category_name] =
         (categoryTotalsMap[sub.category_name] || 0) + monthlyEquivalent;
-    }
+    
+    const [year, month, day] = sub.next_renewal_date.split('-').map(Number);
+      const renewalDate = new Date(year, month - 1, day);
+      renewalDate.setHours(0, 0, 0, 0);
 
+      const daysUntilRenewal = Math.round((renewalDate - today) / (1000 * 60 * 60 * 24));
+      if (daysUntilRenewal >= 0 && daysUntilRenewal <= 7) {
+        upcomingRenewals.push({
+          ...sub,
+          monthly_equivalent: Number(monthlyEquivalent.toFixed(2)),
+          days_until_renewal: daysUntilRenewal
+        });
+     }
+    }
 
     
-    }
 });

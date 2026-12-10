@@ -28,3 +28,12 @@ export default function App() {
               <SubscriptionsPage />
             </ProtectedRoute>
           }
+         />
+        <Route
+          path="/expenses"
+          element={
+            <ProtectedRoute>
+              <ExpensesPage />
+            </ProtectedRoute>
+          }
+        

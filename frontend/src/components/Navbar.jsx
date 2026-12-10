@@ -4,6 +4,10 @@ export default function Navbar() {
 const navigate = useNavigate();
   const user = JSON.parse(localStorage.getItem('subbudget_user') || 'null');
 
-
+ const handleLogout = () => {
+    localStorage.removeItem('subbudget_token');
+    localStorage.removeItem('subbudget_user');
+    navigate('/login');
+  };
 
 }

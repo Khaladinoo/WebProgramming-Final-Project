@@ -6,7 +6,10 @@ export default function BudgetProgressBar({ limit, spent }) {
    return (
     <div className="card mb-4">
       <div className="card-body">
-        
+         <div className="d-flex justify-content-between mb-2">
+          <span className="fw-semibold">Monthly Budget Utilization</span>
+          <span>{pct}% (${spent.toFixed(2)} / ${safeLimit.toFixed(2)})</span>
+        </div>
 
 
           </div>

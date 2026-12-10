@@ -11,8 +11,10 @@ export default function ConfirmModal({ show, title, message, onConfirm, onCancel
             <div className="modal-body">
             <p className="mb-0">{message || 'Are you sure you want to proceed?'}</p>
           </div>
-
-
+          <div className="modal-footer">
+            <button className="btn btn-secondary" onClick={onCancel}>Cancel</button>
+            <button className="btn btn-danger" onClick={onConfirm}>Confirm</button>
+          </div>
              </div>
       </div>
     </div>

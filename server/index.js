@@ -78,6 +78,23 @@ router.get('/', authenticateToken, (req, res) => {
         });
      }
     }
+    const monthlyExpensesByCategory = db
+      .prepare(`
+        SELECT 
+          c.name AS category_name,
+          COALESCE(SUM(e.amount), 0) AS category_total
+        FROM Expenses e
+        JOIN Categories c ON e.category_id = c.id
+        WHERE e.user_id = ? AND strftime('%Y-%m', e.expense_date) = ?
+        GROUP BY c.id, c.name
+      `)
+      .all(req.userId, monthYear);
 
-    
+    let expensesTotal = 0;
+    for (const row of monthlyExpensesByCategory) {
+      expensesTotal += row.category_total;
+      categoryTotalsMap[row.category_name] =
+        (categoryTotalsMap[row.category_name] || 0) + row.category_total;
+    }
+
 });

@@ -6,3 +6,8 @@ export default function RegisterPage() {
   const navigate = useNavigate();
   const [form, setForm] = useState({ username: '', email: '', password: '' });
   const [error, setError] = useState('');
+
+    const handleSubmit = async (e) => {
+    e.preventDefault();
+    setError('');
+    try {

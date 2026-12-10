@@ -59,7 +59,8 @@ router.get('/', authenticateToken, (req, res) => {
     const categoryTotalsMap = {};
     
     for(const sub of activeSubscriptions){
-        
+        const monthlyEquivalent = sub.billing_cycle === 'yearly' ? sub.amount / 12 : sub.amount;
+      subscriptionsTotal += monthlyEquivalent;
     }
 
     }

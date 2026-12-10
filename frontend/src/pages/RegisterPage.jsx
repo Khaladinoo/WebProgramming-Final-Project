@@ -25,7 +25,7 @@ export default function RegisterPage() {
         <div className="card-body p-4">
           <h3 className="mb-3 text-center">Create Account</h3>
           {error && <div className="alert alert-danger">{error}</div>}
-          <form onSubmit={handleSubmit}></form>    
+          <form onSubmit={handleSubmit}>
             <div className="mb-3">
               <label className="form-label">Username</label>
               <input
@@ -57,8 +57,12 @@ export default function RegisterPage() {
                 onChange={(e) => setForm({ ...form, password: e.target.value })}
               />
             </div>
-
-             </div>
+            <button type="submit" className="btn btn-success w-100">Register</button>
+          </form>
+          <div className="text-center mt-3 small">
+            Already have an account? <Link to="/login">Login</Link>
+          </div>
+        </div>
       </div>
     </div>
   );

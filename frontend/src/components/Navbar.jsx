@@ -10,4 +10,7 @@ const navigate = useNavigate();
     navigate('/login');
   };
 
+  return (
+    <nav className="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+      <div className="container"></div>
 }

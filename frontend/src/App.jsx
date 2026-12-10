@@ -16,4 +16,15 @@ export default function App() {
         <Route
           path="/dashboard"
           element={
-            <ProtectedRoute></ProtectedRoute>
+            <ProtectedRoute>
+             <DashboardPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/subscriptions"
+          element={
+            <ProtectedRoute>
+              <SubscriptionsPage />
+            </ProtectedRoute>
+          }

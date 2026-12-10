@@ -23,3 +23,7 @@ export default function BudgetPage() {
     setLimit(bRes.data.monthly_limit || '');
     setSummary(sRes.data);
   };
+
+   useEffect(() => {
+    loadBudgetAndSummary(month).catch(() => setError('Failed to load budget'));
+  }, [month]);

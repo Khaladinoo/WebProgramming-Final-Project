@@ -20,4 +20,8 @@ const navigate = useNavigate();
           <NavLink className="nav-link" to="/expenses">Expenses</NavLink>
           <NavLink className="nav-link" to="/budget">Budget</NavLink>
         </div>
+        <div className="d-flex align-items-center gap-3 text-light">
+          {user && <span className="small">{user.username}</span>}
+          <button className="btn btn-outline-light btn-sm" onClick={handleLogout}>Logout</button>
+        </div>
 }

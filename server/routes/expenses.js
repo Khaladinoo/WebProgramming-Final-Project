@@ -4,68 +4,66 @@ const authenticateToken = require('../middleware/authMiddleware');
 
 const router = express.Router();
 
-/**
- * Protected route: Requires valid JWT token.
- * Retrieves daily expenses belonging strictly to req.userId, joined with
- * category names. Supports optional query filters:
- * - ?category_id=<number>
- * - ?date=YYYY-MM-DD (exact date filter)
- * - ?month=YYYY-MM (month filter, useful for monthly view)
- */
-
 router.get('/', authenticateToken, (req, res) => {
-    try{
-        const {category_id, date, month} = req.query;
+  try {
+    const userId = req.userId || req.user?.id;
+    const { category_id, date, month, start_date, end_date } = req.query;
 
-        let sql =`
-        SELECT
+    let sql = `
+      SELECT
         e.id,
         e.category_id,
         c.name AS category_name,
         e.title,
         e.amount,
         e.expense_date
-        FROM Expenses e
-        JOIN Category c ON e.category_id = c.id
-        WHERE e.user_id = ?
-        `;
-        const params = [req.userId];
+      FROM Expenses e
+      JOIN Categories c ON e.category_id = c.id
+      WHERE e.user_id = ?
+    `;
+    const params = [userId];
 
-        if (category_id) {
+    if (category_id) {
       sql += ' AND e.category_id = ?';
       params.push(Number(category_id));
     }
 
-    if(date) {
-        sql += 'AND e.expense_date = ?';
-        params.push(date);
+    if (date) {
+      sql += ' AND e.expense_date = ?';
+      params.push(date);
     }
 
-    if(month) {
-        sql += "AND strftime('%Y-%m', e.expense_date) = ?";
-        params.push(month);
+    if (month) {
+      sql += " AND strftime('%Y-%m', e.expense_date) = ?";
+      params.push(month);
     }
 
-    sql += 'ORDER BY e.expense_date DESC, e.id DESC';
+    if (start_date) {
+      sql += ' AND e.expense_date >= ?';
+      params.push(start_date);
+    }
+
+    if (end_date) {
+      sql += ' AND e.expense_date <= ?';
+      params.push(end_date);
+    }
+
+    sql += ' ORDER BY e.expense_date DESC, e.id DESC';
 
     const expenses = db.prepare(sql).all(...params);
     return res.status(200).json(expenses);
-    }catch (err) {
-        console.error('Error fetching expenses:', err);
-        return res.statusMessage(500).json({error: 'Failed to retrieve expenses.'});
-    }
+  } catch (err) {
+    console.error('Error fetching expenses:', err);
+    return res.status(500).json({ error: 'Failed to retrieve expenses.' });
+  }
 });
 
-/**
- * Protected route: Requires valid JWT token.
- * Validates inputs, verifies category ownership, and records a new daily expense.
- */
-
 router.post('/', authenticateToken, (req, res) => {
-    try {
-        const {category_id, title, amount, expense_date} = req.body;
+  try {
+    const userId = req.userId || req.user?.id;
+    const { category_id, title, amount, expense_date } = req.body;
 
-        if (!category_id || !title || !title.trim() || amount === undefined || !expense_date) {
+    if (!category_id || !title || !title.trim() || amount === undefined || !expense_date) {
       return res.status(400).json({
         error: 'category_id, title, amount, and expense_date are required.'
       });
@@ -82,7 +80,7 @@ router.post('/', authenticateToken, (req, res) => {
 
     const category = db
       .prepare('SELECT id, name FROM Categories WHERE id = ? AND user_id = ?')
-      .get(Number(category_id), req.userId);
+      .get(Number(category_id), userId);
 
     if (!category) {
       return res.status(404).json({ error: 'Selected category was not found for your account.' });
@@ -93,7 +91,7 @@ router.post('/', authenticateToken, (req, res) => {
         INSERT INTO Expenses (user_id, category_id, title, amount, expense_date)
         VALUES (?, ?, ?, ?, ?)
       `)
-      .run(req.userId, category.id, title.trim(), numericAmount, expense_date);
+      .run(userId, category.id, title.trim(), numericAmount, expense_date);
 
     return res.status(201).json({
       id: Number(result.lastInsertRowid),
@@ -109,18 +107,14 @@ router.post('/', authenticateToken, (req, res) => {
   }
 });
 
-/**
- * Protected route: Requires valid JWT token.
- * Updates an existing expense record owned by req.userId.
- */
-
 router.put('/:id', authenticateToken, (req, res) => {
-    try { 
-        const expenseId = Number(req.params.id);
+  try {
+    const userId = req.userId || req.user?.id;
+    const expenseId = Number(req.params.id);
 
-        const existing = db
+    const existing = db
       .prepare('SELECT * FROM Expenses WHERE id = ? AND user_id = ?')
-      .get(expenseId, req.userId);
+      .get(expenseId, userId);
 
     if (!existing) {
       return res.status(404).json({ error: 'Expense not found.' });
@@ -141,7 +135,7 @@ router.put('/:id', authenticateToken, (req, res) => {
 
     const category = db
       .prepare('SELECT id, name FROM Categories WHERE id = ? AND user_id = ?')
-      .get(updatedCategoryId, req.userId);
+      .get(updatedCategoryId, userId);
 
     if (!category) {
       return res.status(404).json({ error: 'Selected category was not found for your account.' });
@@ -151,7 +145,7 @@ router.put('/:id', authenticateToken, (req, res) => {
       UPDATE Expenses
       SET category_id = ?, title = ?, amount = ?, expense_date = ?
       WHERE id = ? AND user_id = ?
-    `).run(category.id, updatedTitle, updatedAmount, updatedDate, expenseId, req.userId);
+    `).run(category.id, updatedTitle, updatedAmount, updatedDate, expenseId, userId);
 
     return res.status(200).json({
       id: expenseId,
@@ -164,20 +158,17 @@ router.put('/:id', authenticateToken, (req, res) => {
   } catch (err) {
     console.error('Error updating expense:', err);
     return res.status(500).json({ error: 'Failed to update expense.' });
-    }
+  }
 });
 
-/**
- * Protected route: Requires valid JWT token.
- * Deletes an expense record strictly scoped to req.userId.
- */
 router.delete('/:id', authenticateToken, (req, res) => {
   try {
+    const userId = req.userId || req.user?.id;
     const expenseId = Number(req.params.id);
 
     const result = db
       .prepare('DELETE FROM Expenses WHERE id = ? AND user_id = ?')
-      .run(expenseId, req.userId);
+      .run(expenseId, userId);
 
     if (result.changes === 0) {
       return res.status(404).json({ error: 'Expense not found.' });

@@ -85,21 +85,21 @@ export default function BudgetPage() {
             <div className="col-md-4">
               <SummaryCard
                 title="Active Subscriptions"
-                value={`$${summary.active_monthly_subscriptions.toFixed(2)}`}
+                value={`$${Number(summary.active_monthly_subscriptions || 0).toFixed(2)}`}
                 variant="info"
               />
             </div>
             <div className="col-md-4">
               <SummaryCard
                 title="Month Expenses"
-                value={`$${summary.current_month_expenses.toFixed(2)}`}
+                value={`$${Number(summary.currentMonthStr || 0).toFixed(2)}`}
                 variant="warning"
               />
             </div>
             <div className="col-md-4">
               <SummaryCard
                 title="Remaining Balance"
-                value={`$${summary.remaining_balance.toFixed(2)}`}
+                value={`$${Number(summary.remaining_balance || 0).toFixed(2)}`}
                 variant={summary.remaining_balance < 0 ? 'danger' : 'success'}
               />
             </div>

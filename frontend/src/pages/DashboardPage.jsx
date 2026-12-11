@@ -60,19 +60,19 @@ export default function DashboardPage() {
               </div>
             )}
 
-            <div className="row g-3 mb-4">
+           <div className="row g-3 mb-4">
               <div className="col-md-3">
                 <SummaryCard
                   title="Monthly Budget"
-                  value={`$${summary.monthly_limit.toFixed(2)}`}
-                  subtitle={summary.month_year}
+                  value={`$${Number(summary.monthly_limit || 0).toFixed(2)}`}
+                  subtitle={summary.month_year || month}
                   variant="primary"
                 />
               </div>
               <div className="col-md-3">
                 <SummaryCard
                   title="Subscriptions Total"
-                  value={`$${summary.active_monthly_subscriptions.toFixed(2)}`}
+                  value={`$${Number(summary.active_monthly_subscriptions || 0).toFixed(2)}`}
                   subtitle="Active monthly eq."
                   variant="info"
                 />
@@ -80,7 +80,7 @@ export default function DashboardPage() {
               <div className="col-md-3">
                 <SummaryCard
                   title="Daily Expenses"
-                  value={`$${summary.current_month_expenses.toFixed(2)}`}
+                  value={`$${Number(summary.current_month_expenses || 0).toFixed(2)}`}
                   subtitle="Selected month"
                   variant="warning"
                 />
@@ -88,21 +88,24 @@ export default function DashboardPage() {
               <div className="col-md-3">
                 <SummaryCard
                   title="Remaining Balance"
-                  value={`$${summary.remaining_balance.toFixed(2)}`}
-                  subtitle={summary.remaining_balance < 0 ? 'Over budget!' : 'Available'}
-                  variant={summary.remaining_balance < 0 ? 'danger' : 'success'}
+                  value={`$${Number(summary.remaining_balance || 0).toFixed(2)}`}
+                  subtitle={(summary.remaining_balance || 0) < 0 ? 'Over budget!' : 'Available'}
+                  variant={(summary.remaining_balance || 0) < 0 ? 'danger' : 'success'}
                 />
               </div>
             </div>
 
-            <BudgetProgressBar limit={summary.monthly_limit} spent={summary.total_committed} />
+           <BudgetProgressBar
+              limit={Number(summary.monthly_limit || 0)}
+              spent={Number(summary.total_committed || 0)}
+            />
 
             <div className="row g-4">
               <div className="col-md-6">
                 <div className="card h-100">
                   <div className="card-body">
                     <h5 className="card-title mb-3">Spending by Category</h5>
-                    {summary.category_breakdown.length > 0 ? (
+                    {(summary.category_breakdown || []).length > 0 ? (
                       <div style={{ maxWidth: '320px', margin: '0 auto' }}>
                         <Doughnut data={chartData} />
                       </div>
@@ -117,15 +120,15 @@ export default function DashboardPage() {
                 <div className="card h-100">
                   <div className="card-body">
                     <h5 className="card-title mb-3">Upcoming Renewals (Next 7 Days)</h5>
-                    {summary.upcoming_renewals.length > 0 ? (
+                    {(summary.upcoming_renewals || []).length > 0 ? (
                       <ul className="list-group">
-                        {summary.upcoming_renewals.map((item) => (
+                        {(summary.upcoming_renewals || []).map((item) => (
                           <li key={item.id} className="list-group-item d-flex justify-content-between align-items-center">
                             <div>
                               <strong>{item.name}</strong>
                               <div className="small text-muted">Renewal: {item.next_renewal_date}</div>
                             </div>
-                            <span className="badge bg-primary">${item.monthly_equivalent.toFixed(2)}/mo</span>
+                            <span className="badge bg-primary">${Number(item.monthly_equivalent || 0).toFixed(2)}/mo</span>
                           </li>
                         ))}
                       </ul>

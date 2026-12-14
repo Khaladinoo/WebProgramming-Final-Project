@@ -1,10 +1,9 @@
 import { useEffect, useState } from 'react';
 import api from '../api/client';
-import Navbar from '../components/Navbar';
 import ExpenseItem from '../components/ExpenseItem';
 import ConfirmModal from '../components/ConfirmModal';
 
-const todayStr = () => new Date().toISOString().slice(0, 10);
+const todayStr = () => new Date().toLocaleDateString('en-CA');
 
 export default function ExpensesPage() {
   const [expenses, setExpenses] = useState([]);
@@ -50,7 +49,7 @@ export default function ExpensesPage() {
       await loadCategories();
       setForm((prev) => ({ ...prev, category_id: data.id }));
     } catch (err) {
-      setError(err.response?.data?.message || 'Failed to add category');
+      setError(err.response?.data?.error || 'Failed to add category');
     }
   };
 
@@ -67,7 +66,7 @@ export default function ExpensesPage() {
       setForm({ title: '', amount: '', category_id: categories[0]?.id || '', expense_date: todayStr() });
       await loadExpenses();
     } catch (err) {
-      setError(err.response?.data?.message || 'Failed to save expense');
+      setError(err.response?.data?.error || 'Failed to save expense');
     }
   };
 
@@ -90,7 +89,6 @@ export default function ExpensesPage() {
 
   return (
     <>
-      <Navbar />
       <div className="container pb-5">
         <h3 className="mb-3">Daily Expenses</h3>
         {error && <div className="alert alert-danger">{error}</div>}
@@ -147,6 +145,18 @@ export default function ExpensesPage() {
                 <button type="submit" className="btn btn-primary w-100">
                   {editingId ? 'Update' : 'Add'}
                 </button>
+                {editingId && (
+                  <button
+                    type="button"
+                    className="btn btn-secondary"
+                    onClick={() => {
+                      setEditingId(null);
+                      setForm({ title: '', amount: '', category_id: categories[0]?.id || '', expense_date: todayStr() });
+                    }}
+                  >
+                    Cancel
+                  </button>
+                )}
               </div>
             </form>
 

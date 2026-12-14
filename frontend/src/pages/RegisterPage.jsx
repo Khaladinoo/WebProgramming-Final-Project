@@ -16,7 +16,7 @@ export default function RegisterPage() {
       localStorage.setItem('subbudget_user', JSON.stringify(data.user));
       navigate('/dashboard');
     } catch (err) {
-      setError(err.response?.data?.message || 'Registration failed');
+      setError(err.response?.data?.error || 'Registration failed');
     }
   };
    return (

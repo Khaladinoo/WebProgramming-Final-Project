@@ -1,9 +1,15 @@
-import { Navigate } from 'react-router-dom';
+import { Navigate, Outlet } from 'react-router-dom';
+import Navbar from './Navbar';
 
-export default function ProtectedRoute({ children }) {
+export default function ProtectedRoute() {
   const token = localStorage.getItem('subbudget_token');
   if (!token) {
     return <Navigate to="/login" replace />;
   }
-  return children;
+  return (
+    <>
+      <Navbar />
+      <Outlet />
+    </>
+  );
 }

@@ -26,7 +26,7 @@ export default function DashboardPage() {
   }, [month]);
 
   const chartData = {
-    labels: summary?.category_breakdown?.map((c) => c.category) || [],
+    labels: summary?.category_breakdown?.map((c) => c.category_name) || [],
     datasets: [
       {
         data: summary?.category_breakdown?.map((c) => c.total) || [],
@@ -53,7 +53,7 @@ export default function DashboardPage() {
 
         {summary && (
           <>
-            {!summary.has_budget && (
+            {!summary.has_budget_set && (
               <div className="alert alert-info d-flex justify-content-between align-items-center">
                 <span>No monthly budget limit set for {month}.</span>
                 <Link to="/budget" className="btn btn-sm btn-primary">Set Budget</Link>
@@ -72,7 +72,7 @@ export default function DashboardPage() {
               <div className="col-md-3">
                 <SummaryCard
                   title="Subscriptions Total"
-                  value={`$${Number(summary.active_monthly_subscriptions || 0).toFixed(2)}`}
+                  value={`$${Number(summary.subscriptions_total || 0).toFixed(2)}`}
                   subtitle="Active monthly eq."
                   variant="info"
                 />
@@ -80,7 +80,7 @@ export default function DashboardPage() {
               <div className="col-md-3">
                 <SummaryCard
                   title="Daily Expenses"
-                  value={`$${Number(summary.current_month_expenses || 0).toFixed(2)}`}
+                  value={`$${Number(summary.expenses_total || 0).toFixed(2)}`}
                   subtitle="Selected month"
                   variant="warning"
                 />
@@ -97,7 +97,7 @@ export default function DashboardPage() {
 
            <BudgetProgressBar
               limit={Number(summary.monthly_limit || 0)}
-              spent={Number(summary.total_committed || 0)}
+              spent={Number(summary.total_spent || 0)}
             />
 
             <div className="row g-4">

@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import api from '../api/client';
-import Navbar from '../components/Navbar';
 import SubscriptionCard from '../components/SubscriptionCard';
 import ConfirmModal from '../components/ConfirmModal';
 
@@ -49,7 +48,7 @@ export default function SubscriptionsPage() {
       setShowForm(false);
       await loadData();
     } catch (err) {
-      setError(err.response?.data?.message || 'Failed to save subscription');
+      setError(err.response?.data?.error || 'Failed to save subscription');
     }
   };
 
@@ -85,7 +84,6 @@ export default function SubscriptionsPage() {
 
   return (
     <>
-      <Navbar />
       <div className="container pb-5">
         <div className="d-flex justify-content-between align-items-center mb-3">
           <div>

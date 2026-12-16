@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import api from '../api/client';
-import Navbar from '../components/Navbar';
 import SummaryCard from '../components/SummaryCard';
 
 function currentMonthStr() {
@@ -37,13 +36,12 @@ export default function BudgetPage() {
       setMessage('Monthly budget limit saved.');
       await loadBudgetAndSummary(month);
     } catch (err) {
-      setError(err.response?.data?.message || 'Failed to save budget');
+      setError(err.response?.data?.error || 'Failed to save budget');
     }
   };
 
     return (
     <>
-      <Navbar />
       <div className="container pb-5">
         <h3 className="mb-3">Monthly Budget Configuration</h3>
         {message && <div className="alert alert-success">{message}</div>}

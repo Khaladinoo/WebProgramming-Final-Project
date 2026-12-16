@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import { Chart as ChartJS, ArcElement, Tooltip, Legend } from 'chart.js';
 import { Doughnut } from 'react-chartjs-2';
 import api from '../api/client';
-import Navbar from '../components/Navbar';
 import SummaryCard from '../components/SummaryCard';
 import BudgetProgressBar from '../components/BudgetProgressBar';
 
@@ -22,7 +21,7 @@ export default function DashboardPage() {
   useEffect(() => {
     api.get(`/summary?month=${month}`)
       .then((res) => setSummary(res.data))
-      .catch((err) => setError(err.response?.data?.message || 'Failed to load summary'));
+      .catch((err) => setError(err.response?.data?.error || 'Failed to load summary'));
   }, [month]);
 
   const chartData = {
@@ -37,7 +36,6 @@ export default function DashboardPage() {
 
   return (
     <>
-      <Navbar />
       <div className="container pb-5">
         <div className="d-flex justify-content-between align-items-center mb-3">
           <h3>Financial Dashboard</h3>

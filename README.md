@@ -1,5 +1,3 @@
-﻿إليك ملف **`README.md`** متكامل واحترافي جاهز للنسخ واللصق في المجلد الجذري لمشروع **SubBudget**، يغطي البنية المعمارية، خطوات التشغيل المحلي وباستخدام Docker، ونقاط نهاية الـ API:
-
 ```markdown
 # SubBudget — Subscription & Personal Budget Management System
 

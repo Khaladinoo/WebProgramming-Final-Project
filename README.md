@@ -21,7 +21,7 @@ SubBudget is a full-stack web application designed to help users track recurring
 - **Database:** SQLite (`better-sqlite3` — `subbudget.db`)
 
 ## Project Structure
-
+```
 subbudget/
 ├── backend/
 │   ├── package.json
@@ -60,7 +60,7 @@ subbudget/
             ├── SubscriptionsPage.jsx
             ├── ExpensesPage.jsx
             └── BudgetPage.jsx
-
+```
 ## Getting Started (Local Setup)
 
 ### Prerequisites

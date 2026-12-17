@@ -47,6 +47,10 @@ SubBudget/
 
 - Node.js (v18 or higher)
 - npm
+- **Windows only (if `npm install` fails on `better-sqlite3`):** Visual Studio Build Tools with the **Desktop development with C++** workload:
+  ```powershell
+  winget install Microsoft.VisualStudio.2022.BuildTools --override "--quiet --wait --norestart --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended"
+  ```
 
 ### 1. Backend Setup
 

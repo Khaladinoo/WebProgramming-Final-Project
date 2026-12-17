@@ -5,6 +5,7 @@ const db = require('../db');
 require('dotenv').config();
 
 const router = express.Router();
+const JWT_SECRET = process.env.JWT_SECRET || 'subbudget_dev_secret_key_2026';
 
 const DEFAULT_CATEGORIES = [
     'Food',
@@ -60,7 +61,7 @@ router.post('/register', async (req, res) => {
 
         const token = jwt.sign(
             {userId: Number(newUserId), email:normalizedEmail },
-            process.env.JWT_SECRET,
+            JWT_SECRET,
             { expiresIn: '7d'}
         );
         return res.status(201).json({
@@ -105,7 +106,7 @@ router.post('/login', async (req, res) => {
     }
     const token = jwt.sign(
         {userId: user.id, email: user.email },
-        process.env.JWT_SECRET,
+        JWT_SECRET,
         { expiresIn: '7d'}
     );
 

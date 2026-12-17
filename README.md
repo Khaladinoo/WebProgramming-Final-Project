@@ -21,26 +21,46 @@ SubBudget is a full-stack web application designed to help users track recurring
 - **Database:** SQLite (`better-sqlite3` — `subbudget.db`)
 
 ## Project Structure
-
-```text
-SubBudget/
-├── frontend/
-│   ├── src/
-│   │   ├── api/            # Axios client configured for port 5001
-│   │   ├── components/     # Navbar, SummaryCard, BudgetProgressBar, ExpenseItem, ConfirmModal
-│   │   ├── pages/          # LoginPage, RegisterPage, DashboardPage, SubscriptionsPage, ExpensesPage, BudgetPage
-│   │   └── App.jsx         # Protected routes & application layout
-│   └── package.json
-├── server/
-│   ├── middleware/         # JWT authentication middleware
-│   ├── routes/             # auth, budget, categories, expenses, subscriptions, summary
-│   ├── db.js               # SQLite schema initialization & database connection
-│   ├── index.js            # Express server entry point (Port 5001)
-│   └── package.json
-├── .gitignore
-└── README.md
 ```
-
+subbudget/
+├── backend/
+│   ├── package.json
+│   ├── .env
+│   ├── db.js
+│   ├── middleware/
+│   │   └── auth.js
+│   └── routes/
+│      ├── auth.js
+│      ├── budget.js
+│      ├── categories.js
+│      ├── subscriptions.js
+│      ├── expenses.js
+│      └── summary.js
+│   
+└── frontend/
+    ├── package.json
+    ├── index.html
+    └── src/
+        ├── main.jsx
+        ├── App.jsx
+        ├── api/
+        │   └── client.js
+        ├── components/
+        │   ├── Navbar.jsx
+        │   ├── ProtectedRoute.jsx
+        │   ├── SummaryCard.jsx
+        │   ├── SubscriptionCard.jsx
+        │   ├── ExpenseItem.jsx
+        │   ├── BudgetProgressBar.jsx
+        │   └── ConfirmModal.jsx
+        └── pages/
+            ├── LoginPage.jsx
+            ├── RegisterPage.jsx
+            ├── DashboardPage.jsx
+            ├── SubscriptionsPage.jsx
+            ├── ExpensesPage.jsx
+            └── BudgetPage.jsx
+```
 ## Getting Started (Local Setup)
 
 ### Prerequisites
@@ -55,11 +75,11 @@ SubBudget/
 ### 1. Backend Setup
 
 ```bash
-cd server
+cd backend
 npm install
 ```
 
-Create a `.env` file inside the `server/` directory:
+Create a `.env` file inside the `backend/` directory:
 
 ```env
 PORT=5001
@@ -102,5 +122,8 @@ The web application will be available at `http://localhost:5173`.
 
 ## Authors
 
-- **Khaldoun Dayeh** — Department of Computer Engineering, Biruni University
+- **KHALDOUN DAYEH** — Department of Computer Engineering, Biruni University
 - **MOHAMED ABDELMONEM MOHAMED ABDELGAYOUM** — Department of Computer Engineering, Biruni University
+
+## GitHub Repository
+https://github.com/Khaladinoo/WebProgramming-Final-Project.git

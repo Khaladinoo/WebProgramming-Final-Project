@@ -71,11 +71,11 @@ subbudget/
 ### 1. Backend Setup
 
 ```bash
-cd server
+cd backend
 npm install
 ```
 
-Create a `.env` file inside the `server/` directory:
+Create a `.env` file inside the `backend/` directory:
 
 ```env
 PORT=5001

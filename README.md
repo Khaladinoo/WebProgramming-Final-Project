@@ -98,5 +98,5 @@ The web application will be available at `http://localhost:5173`.
 
 ## Authors
 
-- **Khaldoun Dayeh** — Department of Computer Engineering, Biruni University
+- **KHALDOUN DAYEH** — Department of Computer Engineering, Biruni University
 - **MOHAMED ABDELMONEM MOHAMED ABDELGAYOUM** — Department of Computer Engineering, Biruni University
